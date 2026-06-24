@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Retail Services — Driving Dealership Revenue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0f0f;
+    --ink-2: #3a3a3a;
+    --ink-3: #6b6b6b;
+    --ink-4: #9a9a9a;
+    --surface: #fafaf8;
+    --surface-2: #f2f1ed;
+    --surface-3: #e8e6e0;
+    --accent: #1a4d8f;
+    --accent-light: #e8f0fb;
+    --accent-mid: #2d6cc4;
+    --gold: #c4973a;
+    --gold-light: #faf4e8;
+    --border: rgba(0,0,0,0.09);
+    --border-strong: rgba(0,0,0,0.18);
+    --radius: 10px;
+    --radius-lg: 16px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    --shadow-lg: 0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 64px;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+  }
+  nav.scrolled {
+    box-shadow: 0 1px 16px rgba(0,0,0,0.07);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-size: 17px; font-weight: 700;
+    color: var(--ink); text-decoration: none; letter-spacing: -0.01em;
+  }
+  .nav-logo-mark {
+    width: 30px; height: 30px; border-radius: 7px;
+    background: var(--accent); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-mark svg { width: 16px; height: 16px; fill: white; }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13.5px; color: var(--ink-3); text-decoration: none; font-weight: 400;
+    transition: color 0.18s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    font-size: 13.5px; font-weight: 500; padding: 8px 20px;
+    background: var(--ink); color: white;
+    border: none; border-radius: var(--radius); cursor: pointer;
+    transition: var(--transition); text-decoration: none; display: inline-block;
+  }
+  .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+  .nav-mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 120px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+
+  /* Video background */
+  .hero-video-wrap {
+    position: absolute; inset: 0; z-index: 0;
+    overflow: hidden; background: #0a0a0f;
+  }
+  .hero-video-wrap video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0; transition: opacity 1.4s ease;
+  }
+  .hero-video-wrap video.active { opacity: 1; }
+
+  /* Dark gradient overlay — bottom heavy so text is legible */
+  .hero-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.25) 0%,
+      rgba(0,0,0,0.15) 40%,
+      rgba(0,0,0,0.65) 75%,
+      rgba(0,0,0,0.88) 100%
+    );
+  }
+
+  /* Subtle left vignette so text pops */
+  .hero-vignette {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to right, rgba(0,0,0,0.55) 0%, transparent 60%);
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.9); padding: 6px 14px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    border-radius: 100px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 5px; height: 5px; border-radius: 50%;
+    background: #7eb3f5;
+  }
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 5.5vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: white;
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-headline em {
+    font-style: italic; color: #7eb3f5; font-weight: 400;
+  }
+  .hero-sub {
+    font-size: 17px; color: rgba(255,255,255,0.7); line-height: 1.7;
+    max-width: 520px; margin-bottom: 36px;
+    animation: fadeUp 0.7s 0.2s ease both;
+    font-weight: 300;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both; margin-bottom: 52px;
+  }
+  .btn-primary {
+    font-size: 14.5px; font-weight: 500; padding: 14px 28px;
+    background: white; color: var(--ink);
+    border: none; border-radius: var(--radius); cursor: pointer;
+    transition: var(--transition); text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent); color: white; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,77,143,0.35); }
+  .btn-outline {
+    font-size: 14.5px; font-weight: 400; padding: 14px 28px;
+    background: transparent; color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.3); border-radius: var(--radius);
+    cursor: pointer; transition: var(--transition); text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.6); }
+
+  .hero-stats {
+    display: flex; gap: 40px; flex-wrap: wrap;
+    padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.15);
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: var(--font-display); font-size: 36px; font-weight: 700;
+    color: white; line-height: 1; margin-bottom: 4px;
+  }
+  .stat-num span { color: #7eb3f5; }
+  .stat-label { font-size: 12.5px; color: rgba(255,255,255,0.5); font-weight: 400; }
+
+  /* Video progress dots */
+  .hero-dots {
+    position: absolute; bottom: 32px; right: 48px; z-index: 3;
+    display: flex; gap: 8px; align-items: center;
+  }
+  .hero-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,0.3); transition: all 0.4s ease; cursor: pointer;
+  }
+  .hero-dot.active { background: white; width: 20px; border-radius: 3px; }
+
+  .hero-visual { display: none; }
+  @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+  /* ─── MARQUEE STRIP ─── */
+  .marquee-strip {
+    background: var(--ink); color: white; padding: 14px 0;
+    overflow: hidden; position: relative;
+  }
+  .marquee-track {
+    display: flex; gap: 0; white-space: nowrap;
+    animation: marquee 28s linear infinite;
+  }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 0 32px; color: rgba(255,255,255,0.7);
+  }
+  .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 96px 48px; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 700; line-height: 1.15; letter-spacing: -0.01em;
+    color: var(--ink); margin-bottom: 16px;
+  }
+  .section-lead {
+    font-size: 16px; color: var(--ink-2); line-height: 1.7;
+    max-width: 520px; font-weight: 300;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: white; }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; gap: 32px; flex-wrap: wrap; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .service-card {
+    padding: 28px; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); background: var(--surface);
+    cursor: pointer; transition: var(--transition); position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--accent-light), transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .service-card:hover { border-color: rgba(26,77,143,0.25); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .service-card:hover::before { opacity: 1; }
+  .service-num {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--ink-4);
+    margin-bottom: 16px; font-family: var(--font-body);
+  }
+  .service-icon-wrap {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--accent-light); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+  .service-icon-wrap svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .service-name { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .service-desc { font-size: 13.5px; color: var(--ink-3); line-height: 1.6; }
+  .service-arrow {
+    position: absolute; bottom: 24px; right: 24px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: translateX(-4px); transition: var(--transition);
+  }
+  .service-card:hover .service-arrow { opacity: 1; transform: translateX(0); }
+  .service-arrow svg { width: 14px; height: 14px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ─── WHY US ─── */
+  #why { background: var(--surface-2); }
+  .why-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .why-left { position: sticky; top: 100px; }
+  .why-pillars { display: flex; flex-direction: column; gap: 0; }
+  .pillar {
+    padding: 28px 0; border-bottom: 1px solid var(--border);
+    display: flex; gap: 24px; cursor: pointer; transition: var(--transition);
+  }
+  .pillar:first-child { padding-top: 0; }
+  .pillar:last-child { border-bottom: none; }
+  .pillar-icon {
+    width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
+    background: white; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    transition: var(--transition);
+  }
+  .pillar-icon svg { width: 18px; height: 18px; stroke: var(--ink-3); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: var(--transition); }
+  .pillar:hover .pillar-icon { background: var(--accent); border-color: var(--accent); }
+  .pillar:hover .pillar-icon svg { stroke: white; }
+  .pillar-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .pillar-text { font-size: 13.5px; color: var(--ink-3); line-height: 1.6; }
+
+  /* ─── AMY BIO ─── */
+  #founder { background: white; }
+  .founder-layout { display: grid; grid-template-columns: 380px 1fr; gap: 80px; align-items: center; }
+  .founder-photo-wrap {
+    position: relative; border-radius: 20px; overflow: hidden;
+    aspect-ratio: 3/4; background: var(--surface-2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .founder-photo-placeholder {
+    font-family: var(--font-display); font-size: 96px; font-weight: 700;
+    color: var(--accent-light); letter-spacing: -0.05em; user-select: none;
+    line-height: 1; text-align: center;
+  }
+  .founder-photo-frame {
+    position: absolute; inset: 0; border-radius: 20px;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.04) 100%);
+  }
+  .founder-badge {
+    position: absolute; bottom: 24px; left: 24px; right: 24px;
+    background: white; border-radius: 12px; padding: 16px 20px;
+    display: flex; align-items: center; gap: 14px;
+    box-shadow: var(--shadow-lg);
+  }
+  .founder-badge-dot {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700; flex-shrink: 0;
+  }
+  .founder-badge-label { font-size: 11px; color: var(--ink-4); margin-bottom: 2px; }
+  .founder-badge-val { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .founder-name {
+    font-family: var(--font-display); font-size: 40px; font-weight: 700;
+    color: var(--ink); line-height: 1.1; margin-bottom: 6px; letter-spacing: -0.02em;
+  }
+  .founder-title {
+    font-size: 13px; color: var(--ink-3); margin-bottom: 32px; font-weight: 400;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .founder-quote {
+    font-family: var(--font-display); font-size: 20px; font-style: italic;
+    color: var(--ink-2); line-height: 1.55; margin-bottom: 28px;
+    padding-left: 24px; border-left: 3px solid var(--accent);
+  }
+  .founder-bio { font-size: 15px; color: var(--ink-2); line-height: 1.75; font-weight: 300; margin-bottom: 36px; }
+  .founder-contact { display: flex; flex-direction: column; gap: 12px; }
+  .founder-contact-item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: var(--ink-2); text-decoration: none;
+    padding: 12px 16px; border: 1px solid var(--border);
+    border-radius: var(--radius); background: var(--surface);
+    transition: var(--transition); cursor: pointer;
+  }
+  .founder-contact-item:hover { background: white; border-color: var(--accent); color: var(--accent); transform: translateX(4px); }
+  .founder-contact-item svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+  /* ─── SECTORS ─── */
+  #sectors { background: var(--surface); }
+  /* sectors-grid removed - automotive only layout used inline */
+
+  /* ─── CTA SECTION ─── */
+  #cta {
+    background: var(--ink); color: white;
+    padding: 96px 48px; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(26,77,143,0.4) 0%, transparent 70%);
+  }
+  .cta-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  .cta-title {
+    font-family: var(--font-display); font-size: clamp(30px, 4vw, 48px);
+    font-weight: 700; line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.02em;
+    color: white;
+  }
+  .cta-title em { font-style: italic; color: #7eb3f5; }
+  .cta-sub { font-size: 16px; color: rgba(255,255,255,0.6); margin-bottom: 40px; line-height: 1.6; font-weight: 300; }
+  .cta-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; }
+  .btn-white {
+    font-size: 14.5px; font-weight: 500; padding: 14px 28px;
+    background: white; color: var(--ink);
+    border: none; border-radius: var(--radius); cursor: pointer;
+    transition: var(--transition); text-decoration: none; display: inline-block;
+  }
+  .btn-white:hover { background: var(--accent-light); color: var(--accent); transform: translateY(-2px); }
+  .btn-ghost {
+    font-size: 14.5px; font-weight: 400; padding: 14px 28px;
+    background: transparent; color: rgba(255,255,255,0.75);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: var(--radius);
+    cursor: pointer; transition: var(--transition); text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: white; }
+  .cta-contact-info { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .cta-contact-item { font-size: 13.5px; color: rgba(255,255,255,0.5); display: flex; align-items: center; gap: 7px; }
+  .cta-contact-item svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0a0a0a; color: rgba(255,255,255,0.45);
+    padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-logo { font-family: var(--font-display); font-size: 16px; color: rgba(255,255,255,0.75); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 12.5px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.18s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.75); }
+  .footer-social { display: flex; gap: 14px; }
+  .social-btn {
+    width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition);
+  }
+  .social-btn:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.05); }
+  .social-btn svg { width: 15px; height: 15px; stroke: rgba(255,255,255,0.5); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── MOBILE NAV ─── */
+  .mobile-nav {
+    display: none; flex-direction: column; gap: 0;
+    position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+    background: rgba(250,250,248,0.97); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 32px; transform: translateY(-100%); transition: transform 0.3s ease;
+  }
+  .mobile-nav.open { transform: translateY(0); }
+  .mobile-nav a { padding: 14px 0; font-size: 15px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--border); display: block; }
+  .mobile-nav a:last-child { border-bottom: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-mobile-toggle { display: block; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-visual { display: none; }
+    section { padding: 64px 24px; }
+    .why-layout { grid-template-columns: 1fr; gap: 40px; }
+    .why-left { position: relative; top: auto; }
+    .founder-layout { grid-template-columns: 1fr; }
+    .founder-photo-wrap { max-width: 360px; margin: 0 auto; }
+    #sectors > div { grid-template-columns: 1fr !important; }
+    #mission > div > div { grid-template-columns: 1fr !important; gap: 40px !important; }
+    #mission { padding: 60px 24px !important; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+    .services-header { flex-direction: column; align-items: flex-start; }
+    .hero-stats { gap: 28px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, .reveal { animation: none !important; transition: none !important; }
+  }
+
+  /* Smooth underline links */
+  a { transition: var(--transition); }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <img src="logo.png" alt="Modern Retail Services" style="height:36px;width:auto;object-fit:contain;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#sectors">Our Focus</a></li>
+    <li><a href="#founder">About Amy</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Get in Touch</a>
+  <button class="nav-mobile-toggle" onclick="toggleMobileNav()" aria-label="Toggle menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f0f0f" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#why" onclick="closeMobileNav()">Why Us</a>
+  <a href="#sectors" onclick="closeMobileNav()">Our Focus</a>
+  <a href="#founder" onclick="closeMobileNav()">About Amy</a>
+  <a href="#cta" onclick="closeMobileNav()">Get in Touch →</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <!-- Video background -->
+  <div class="hero-video-wrap">
+    <video id="vid1" class="active" autoplay muted playsinline loop preload="auto" src="hero_car.mp4"></video>
+    <video id="vid2" muted playsinline preload="auto" src="hero_car2.mp4"></video>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Automotive Dealership Solutions</div>
+    <h1 class="hero-headline">Drive more revenue.<br><em>Without the guesswork.</em></h1>
+    <p class="hero-sub">Modern Retail Services partners with automotive dealerships to unlock new income streams, sharpen operations, and deliver the kind of customer experience that keeps buyers coming back.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Explore Our Services</a>
+      <a href="#founder" class="btn-outline">Meet Amy →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">25<span>+</span></div>
+        <div class="stat-label">Years in automotive</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Specialized services</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Auto dealer focused</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress dots -->
+  <div class="hero-dots">
+    <div class="hero-dot active" onclick="switchVideo(0)"></div>
+    <div class="hero-dot" onclick="switchVideo(1)"></div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>Sales & Service BDC</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Service Contracts</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>GPS Tracking</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Digital Marketing</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Fixed Ops Revenue</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Battery & Key Protection</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Income Development</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>F&I Optimization</span>
+    <!-- repeat for loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span>Sales & Service BDC</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Service Contracts</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>GPS Tracking</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Digital Marketing</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Fixed Ops Revenue</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Battery & Key Protection</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Income Development</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>F&I Optimization</span>
+  </div>
+</div>
+
+<!-- ─── MISSION + STORY ─── -->
+<section id="mission" style="background: var(--ink); padding: 80px 48px;">
+  <div style="max-width: 900px; margin: 0 auto;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;">
+      <div>
+        <div style="font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 20px;" class="reveal">Our Mission</div>
+        <blockquote style="font-family: var(--font-display); font-size: clamp(20px, 2.5vw, 26px); font-weight: 400; font-style: italic; color: white; line-height: 1.5; margin: 0;" class="reveal reveal-delay-1">
+          "To empower our dealer partners with innovative revenue-generating solutions that maximize efficiency, provide best-in-class customer experience, and drive long-term profitability."
+        </blockquote>
+      </div>
+      <div style="padding-top: 4px;">
+        <div style="font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 20px;" class="reveal">Our Story</div>
+        <p style="font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.75; font-weight: 300; margin-bottom: 20px;" class="reveal reveal-delay-1">Our story began over two decades ago in Southern California, inside the automotive industry. What started as a small consultancy has grown since 2019 into a key player in the market, partnering with industry leaders to bring tailored solutions to auto dealerships.</p>
+        <p style="font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.75; font-weight: 300;" class="reveal reveal-delay-2">Our growth and success are driven by an unwavering commitment to innovation, efficiency, and customer satisfaction — values that show up in everything we do.</p>
+        <div style="display: flex; gap: 32px; margin-top: 32px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1);" class="reveal reveal-delay-2">
+          <div>
+            <div style="font-family: var(--font-display); font-size: 28px; font-weight: 700; color: white; line-height: 1;">2019</div>
+            <div style="font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px;">Founded</div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-display); font-size: 28px; font-weight: 700; color: white; line-height: 1;">SoCal</div>
+            <div style="font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px;">Based in Southern California</div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-display); font-size: 28px; font-weight: 700; color: white; line-height: 1;">🌎</div>
+            <div style="font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px;">Serving nationwide</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-eyebrow reveal">What We Offer</div>
+      <h2 class="section-title reveal reveal-delay-1">Every tool your dealership<br>needs, under one roof.</h2>
+    </div>
+    <p class="section-lead reveal reveal-delay-2">From BDC to digital marketing, each solution is built specifically for automotive dealers — and tailored to your operation.</p>
+  </div>
+
+  <div class="services-grid">
+    <a href="service-bdc.html" class="service-card reveal" style="text-decoration:none;color:inherit;">
+      <div class="service-num">01</div>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.72A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0120 14h2.92z"/></svg>
+      </div>
+      <div class="service-name">Sales & Service BDC</div>
+      <div class="service-desc">Dedicated business development centers for both sales and service departments — turning leads into loyal customers.</div>
+      <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+
+    <a href="service-contracts.html" class="service-card reveal reveal-delay-1" style="text-decoration:none;color:inherit;">
+      <div class="service-num">02</div>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <div class="service-name">High Mileage & EV Service Contracts</div>
+      <div class="service-desc">Specialized service agreements for high-mileage vehicles, EVs, luxury, and exotic cars — protecting customers and growing F&I revenue.</div>
+      <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+
+    <a href="service-gps.html" class="service-card reveal reveal-delay-2" style="text-decoration:none;color:inherit;">
+      <div class="service-num">03</div>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div class="service-name">GPS for Cars & Keys</div>
+      <div class="service-desc">Industry-leading GPS tracking solutions for vehicles and key inventory — added value for your customers, added income for your dealership.</div>
+      <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+
+    <a href="service-income.html" class="service-card reveal" style="text-decoration:none;color:inherit;">
+      <div class="service-num">04</div>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      </div>
+      <div class="service-name">Product Income Development</div>
+      <div class="service-desc">Structured programs to maximize per-vehicle revenue through smart product placement, training, and performance tracking.</div>
+      <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+
+    <a href="service-digital.html" class="service-card reveal reveal-delay-1" style="text-decoration:none;color:inherit;">
+      <div class="service-num">05</div>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+      </div>
+      <div class="service-name">Automotive Digital Marketing</div>
+      <div class="service-desc">Full-funnel digital strategy built for dealerships — SEO, social, paid media, and reputation management that actually moves metal.</div>
+      <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+
+    <a href="service-fixedops.html" class="service-card reveal reveal-delay-2" style="text-decoration:none;color:inherit;">
+      <div class="service-num">06</div>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <div class="service-name">Fixed Ops Marketing</div>
+      <div class="service-desc">Drive traffic and retention to your service lane with targeted campaigns that turn one-time buyers into lifelong service customers.</div>
+      <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+
+    <a href="service-battery.html" class="service-card reveal" style="text-decoration:none;color:inherit;">
+      <div class="service-num">07</div>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      </div>
+      <div class="service-name">Lifetime Battery & Key Protection</div>
+      <div class="service-desc">High-value, low-cost add-ons that resonate with buyers and build long-term loyalty — backed by best-in-class coverage.</div>
+      <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+
+    <a href="service-door.html" class="service-card reveal reveal-delay-1" style="text-decoration:none;color:inherit;">
+      <div class="service-num">08</div>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="service-name">Door Handle & Edge Protection</div>
+      <div class="service-desc">Branded custom addenda and paint protection products that add real, perceived value at the point of sale — with strong margins.</div>
+      <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+  </div>
+</section>
+
+<!-- ─── WHY US ─── -->
+<section id="why">
+  <div class="why-layout">
+    <div class="why-left">
+      <div class="section-eyebrow reveal">Our Approach</div>
+      <h2 class="section-title reveal reveal-delay-1">Built for dealerships.<br>Proven in the field.</h2>
+      <p class="section-lead reveal reveal-delay-2" style="margin-top:16px;">We don't consult from the sidelines. We've worked the floor, run the departments, and built the programs — which is exactly why our solutions work.</p>
+    </div>
+    <div class="why-pillars">
+      <div class="pillar reveal">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <div class="pillar-title">Expert team, real experience</div>
+          <div class="pillar-text">Our team has decades of hands-on time inside dealerships — not just advisory experience. We understand what works at the frontline because we've been there.</div>
+        </div>
+      </div>
+      <div class="pillar reveal reveal-delay-1">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M8.46 8.46a5 5 0 000 7.07"/></svg>
+        </div>
+        <div>
+          <div class="pillar-title">Cutting-edge, integrated tools</div>
+          <div class="pillar-text">Automation, digital platforms, and data-driven programs that plug into your existing workflows — saving time, cutting costs, and accelerating revenue across every department.</div>
+        </div>
+      </div>
+      <div class="pillar reveal reveal-delay-2">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </div>
+        <div>
+          <div class="pillar-title">Tailored to your operation</div>
+          <div class="pillar-text">No two dealerships are the same. Every engagement starts with listening — understanding your market, your team, and your goals — before we recommend a single product or strategy.</div>
+        </div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div>
+          <div class="pillar-title">Proven, measurable outcomes</div>
+          <div class="pillar-text">Increased per-vehicle revenue, higher service retention, stronger CSI scores — our partners see results they can track, and we're accountable to every one of them.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── AUTOMOTIVE FOCUS ─── -->
+<section id="sectors" style="background: var(--surface);">
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;">
+    <div>
+      <div class="section-eyebrow reveal">Who We Work With</div>
+      <h2 class="section-title reveal reveal-delay-1">Exclusively focused on<br>automotive dealerships.</h2>
+      <p class="section-lead reveal reveal-delay-2" style="margin-top: 16px;">We work with franchise and independent auto dealers — from single-point stores to multi-rooftop groups. Our focus is narrow by design: deep expertise in one industry delivers better results than broad generalism.</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px;">
+        <div class="reveal reveal-delay-1" style="padding: 20px; background: white; border: 1px solid var(--border); border-radius: var(--radius-lg);">
+          <div style="font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 6px;">25+</div>
+          <div style="font-size: 13px; color: var(--ink-3);">Years in the automotive industry</div>
+        </div>
+        <div class="reveal reveal-delay-2" style="padding: 20px; background: white; border: 1px solid var(--border); border-radius: var(--radius-lg);">
+          <div style="font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 6px;">8</div>
+          <div style="font-size: 13px; color: var(--ink-3);">Revenue-generating solutions</div>
+        </div>
+        <div class="reveal reveal-delay-1" style="padding: 20px; background: white; border: 1px solid var(--border); border-radius: var(--radius-lg);">
+          <div style="font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 6px;">100%</div>
+          <div style="font-size: 13px; color: var(--ink-3);">Automotive focused</div>
+        </div>
+        <div class="reveal reveal-delay-2" style="padding: 20px; background: white; border: 1px solid var(--border); border-radius: var(--radius-lg);">
+          <div style="font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 6px;">CA</div>
+          <div style="font-size: 13px; color: var(--ink-3);">Southern California based</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2" style="border-radius:20px;overflow:hidden;aspect-ratio:4/3;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.12);">
+      <img src="team.png" alt="Automotive sales team in action" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+      <!-- subtle overlay for depth -->
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,0.18) 100%);border-radius:20px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOUNDER ─── -->
+<section id="founder">
+  <div class="founder-layout">
+    <div class="founder-photo-wrap reveal">
+      <img src="amy.webp" alt="Amy Lentini" style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:20px;">
+      <div class="founder-photo-frame"></div>
+      <div class="founder-badge">
+        <div class="founder-badge-dot">AL</div>
+        <div>
+          <div class="founder-badge-label">Southern California · Since 2019</div>
+          <div class="founder-badge-val">Modern Retail Services</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-eyebrow reveal">The Person Behind It</div>
+      <h2 class="founder-name reveal reveal-delay-1">Amy Lentini</h2>
+      <div class="founder-title reveal reveal-delay-1">Founder · 25+ Years in Automotive</div>
+      <blockquote class="founder-quote reveal reveal-delay-2">
+        "I've grown so much and learned from so many amazing mentors — and I'm here to share that with every dealer partner."
+      </blockquote>
+      <p class="founder-bio reveal reveal-delay-2">
+        Amy's career in automotive began over two decades ago in Southern California. What started as a passion for the industry became a deep expertise in income development, operations, and customer experience. In 2019, she founded Modern Retail Services to bring the best products and strategies directly to automotive dealers — partners who deserve solutions that actually move the needle.
+      </p>
+      <div class="founder-contact reveal reveal-delay-3">
+        <a href="mailto:Amy@modernretailservices.com" class="founder-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Amy@modernretailservices.com
+        </a>
+        <a href="tel:9095600512" class="founder-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.72A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0120 14h2.92z"/></svg>
+          909-560-0512
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-inner">
+    <h2 class="cta-title reveal">Ready to grow your<br><em>dealership's revenue?</em></h2>
+    <p class="cta-sub reveal reveal-delay-1">Tell us about your dealership and we'll show you exactly which solutions fit — no pressure, no jargon, just a clear path to better results.</p>
+    <div class="cta-actions reveal reveal-delay-2">
+      <a href="mailto:Amy@modernretailservices.com" class="btn-white">Email Amy directly</a>
+      <a href="tel:9095600512" class="btn-ghost">Call 909-560-0512</a>
+    </div>
+    <div class="cta-contact-info reveal reveal-delay-3">
+      <span class="cta-contact-item">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Amy@modernretailservices.com
+      </span>
+      <span class="cta-contact-item">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Southern California — serving nationwide
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <img src="logo.png" alt="Modern Retail Services" style="height:32px;width:auto;object-fit:contain;opacity:0.75;filter:brightness(0) invert(1);">
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#founder">About</a>
+    <a href="#cta">Contact</a>
+  </div>
+  <div class="footer-social">
+    <a href="https://www.facebook.com/modernretailservices/" class="social-btn" target="_blank" aria-label="Facebook">
+      <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/modernretailservices" class="social-btn" target="_blank" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/company/modern-retail-services/" class="social-btn" target="_blank" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile nav
+  function toggleMobileNav() {
+    document.getElementById('mobile-nav').classList.toggle('open');
+  }
+  function closeMobileNav() {
+    document.getElementById('mobile-nav').classList.remove('open');
+  }
+
+  // ── Video crossfade ──
+  const videos = [document.getElementById('vid1'), document.getElementById('vid2')];
+  const dots = document.querySelectorAll('.hero-dot');
+  let current = 0;
+  let crossfadeTimer = null;
+
+  function switchVideo(index) {
+    if (index === current) return;
+    videos[current].classList.remove('active');
+    videos[index].classList.add('active');
+    videos[index].currentTime = 0;
+    videos[index].play().catch(() => {});
+    dots[current].classList.remove('active');
+    dots[index].classList.add('active');
+    current = index;
+    resetTimer();
+  }
+
+  function resetTimer() {
+    if (crossfadeTimer) clearInterval(crossfadeTimer);
+    // Only auto-switch if vid2 has a real src
+    if (videos[1].getAttribute('src') && videos[1].getAttribute('src') !== 'hero_car2.mp4') {
+      crossfadeTimer = setInterval(() => {
+        switchVideo(current === 0 ? 1 : 0);
+      }, 6000);
+    }
+  }
+
+  // Start first video
+  videos[0].play().catch(() => {});
+
+  // Auto crossfade starts only when second video is ready
+  videos[1].addEventListener('canplay', () => {
+    resetTimer();
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth anchor scroll with offset for fixed nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>

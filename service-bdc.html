@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales & Service BDC — Modern Retail Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0f0f0f;--ink-2:#3a3a3a;--ink-3:#6b6b6b;--surface:#fafaf8;--surface-2:#f2f1ed;--accent:#1a4d8f;--accent-light:#e8f0fb;--border:rgba(0,0,0,0.09);--radius:10px;--radius-lg:16px;--font-display:'Playfair Display',Georgia,serif;--font-body:'Inter',system-ui,sans-serif;--transition:all 0.22s cubic-bezier(0.4,0,0.2,1)}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--surface);color:var(--ink);line-height:1.6}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;background:rgba(250,250,248,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo img{height:36px;width:auto}
+.nav-back{font-size:13.5px;color:var(--ink-3);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color 0.18s}
+.nav-back:hover{color:var(--accent)}
+.nav-cta{font-size:13.5px;font-weight:500;padding:8px 20px;background:var(--ink);color:white;border:none;border-radius:var(--radius);cursor:pointer;text-decoration:none;transition:var(--transition)}
+.nav-cta:hover{background:var(--accent)}
+.hero{padding:120px 48px 80px;background:var(--ink);position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 80% 50%,rgba(26,77,143,0.35) 0%,transparent 70%)}
+.hero-inner{position:relative;z-index:1;max-width:720px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:20px}
+.hero-eyebrow::before{content:'←';font-size:14px}
+.hero-title{font-family:var(--font-display);font-size:clamp(32px,4.5vw,56px);font-weight:700;line-height:1.1;letter-spacing:-0.02em;color:white;margin-bottom:20px}
+.hero-title em{font-style:italic;color:#7eb3f5;font-weight:400}
+.hero-lead{font-size:17px;color:rgba(255,255,255,0.65);line-height:1.75;font-weight:300;max-width:580px}
+.content{max-width:900px;margin:0 auto;padding:80px 48px}
+.section{margin-bottom:64px}
+.section-label{font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.section-title{font-family:var(--font-display);font-size:clamp(22px,2.8vw,30px);font-weight:700;color:var(--ink);margin-bottom:16px;line-height:1.2}
+.section-text{font-size:15px;color:var(--ink-2);line-height:1.75;font-weight:300;margin-bottom:24px}
+.benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:8px}
+.benefit-card{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px}
+.benefit-icon{width:36px;height:36px;border-radius:8px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.benefit-icon svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.benefit-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.benefit-text{font-size:13px;color:var(--ink-3);line-height:1.6}
+.bullets{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.bullets li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--ink-2);line-height:1.6}
+.bullets li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:8px}
+.divider{border:none;border-top:1px solid var(--border);margin:48px 0}
+.cta-band{background:var(--ink);border-radius:20px;padding:48px;text-align:center;margin-top:64px;position:relative;overflow:hidden}
+.cta-band-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(26,77,143,0.5) 0%,transparent 70%)}
+.cta-band-inner{position:relative;z-index:1}
+.cta-title{font-family:var(--font-display);font-size:28px;font-weight:700;color:white;margin-bottom:10px}
+.cta-sub{font-size:15px;color:rgba(255,255,255,0.6);margin-bottom:28px;font-weight:300}
+.cta-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn-white{font-size:14px;font-weight:500;padding:12px 24px;background:white;color:var(--ink);border:none;border-radius:var(--radius);cursor:pointer;text-decoration:none;display:inline-block;transition:var(--transition)}
+.btn-white:hover{background:var(--accent-light);color:var(--accent)}
+.btn-ghost{font-size:14px;font-weight:400;padding:12px 24px;background:transparent;color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.2);border-radius:var(--radius);cursor:pointer;text-decoration:none;display:inline-block;transition:var(--transition)}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.5);color:white}
+.services-nav{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:48px}
+.services-nav-title{font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.services-nav-links{display:flex;flex-wrap:wrap;gap:8px}
+.services-nav-links a{font-size:12.5px;padding:6px 14px;border:1px solid var(--border);border-radius:100px;color:var(--ink-2);text-decoration:none;transition:var(--transition)}
+.services-nav-links a:hover,.services-nav-links a.active{background:var(--accent);border-color:var(--accent);color:white}
+footer{background:#0a0a0a;color:rgba(255,255,255,0.4);padding:32px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:80px}
+footer img{height:28px;opacity:0.6;filter:brightness(0) invert(1)}
+footer span{font-size:12px}
+@media(max-width:768px){nav{padding:0 20px}.hero{padding:100px 24px 60px}.content{padding:48px 24px}footer{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="modernretailservices.html" class="nav-logo"><img src="logo.png" alt="Modern Retail Services"></a>
+  <a href="modernretailservices.html#services" class="nav-back">← All Services</a>
+  <a href="mailto:Amy@modernretailservices.com" class="nav-cta">Contact Amy</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Back to Services</div>
+    <h1 class="hero-title">Sales & Service <em>BDC</em></h1>
+    <p class="hero-lead">Comprehensive business development solutions designed to enhance your dealership's operations, drive sales, and ensure reliability across every customer touchpoint.</p>
+  </div>
+</section>
+
+<div class="content">
+  <div class="services-nav">
+    <div class="services-nav-title">All Services</div>
+    <div class="services-nav-links">
+      <a href="service-bdc.html" class="active">Sales & Service BDC</a>
+      <a href="service-contracts.html">Service Contracts</a>
+      <a href="service-income.html">Income Development</a>
+      <a href="service-gps.html">GPS Tracking</a>
+      <a href="service-digital.html">Digital Marketing</a>
+      <a href="service-battery.html">Battery & Key Protection</a>
+      <a href="service-door.html">Door & Edge Protection</a>
+      <a href="service-fixedops.html">Fixed Ops Marketing</a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Inbound BDC</div>
+    <h2 class="section-title">Maximize Customer Engagement</h2>
+    <p class="section-text">Our Inbound BDC service ensures that every call your dealership receives is handled professionally and efficiently. We manage customer inquiries, schedule appointments, and provide exceptional customer service, so every potential lead is nurtured from the first point of contact.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.72A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0120 14h2.92z"/></svg></div>
+        <div class="benefit-title">Professional call handling</div>
+        <div class="benefit-text">Every incoming call answered with expertise and care, representing your brand at its best.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div class="benefit-title">Efficient appointment scheduling</div>
+        <div class="benefit-text">Streamlined booking that keeps your showroom floor and service bays consistently busy.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="benefit-title">Enhanced customer satisfaction</div>
+        <div class="benefit-text">First impressions that build trust and set the tone for a lasting customer relationship.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">Outbound BDC</div>
+    <h2 class="section-title">Drive More Traffic to Your Dealership</h2>
+    <p class="section-text">With our Outbound BDC service, we proactively reach out to potential customers to generate interest and secure appointments. Whether following up on leads or conducting customer satisfaction surveys, our team ensures your dealership stays top of mind.</p>
+    <ul class="bullets">
+      <li>Proactive lead generation that fills your pipeline consistently</li>
+      <li>Increased appointment rates through strategic follow-up cadences</li>
+      <li>Improved customer retention with personalized outreach</li>
+      <li>Customer satisfaction surveys that drive continuous improvement</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">Sales BDC</div>
+    <h2 class="section-title">Boost Your Sales Performance</h2>
+    <p class="section-text">Our Sales BDC service focuses on driving sales by managing and nurturing leads through the entire sales funnel. From initial contact to final sale, we provide the support needed to convert more leads into satisfied customers.</p>
+    <ul class="bullets">
+      <li>Comprehensive lead management across all channels</li>
+      <li>Increased conversion rates with proven nurturing sequences</li>
+      <li>Full support throughout the sales process — from first touch to delivery</li>
+      <li>Real-time reporting so you always know where your leads stand</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">Fixed Ops BDC</div>
+    <h2 class="section-title">Optimize Your Service Department</h2>
+    <p class="section-text">Our Fixed Ops BDC service is designed to enhance your dealership's service department. We handle service appointment scheduling, follow-ups, and customer reminders, ensuring your service bays are always full and your customers are happy.</p>
+    <ul class="bullets">
+      <li>Efficient service scheduling that maximizes technician utilization</li>
+      <li>Increased service appointments with proactive customer outreach</li>
+      <li>Improved customer communication through automated reminders</li>
+      <li>Customized programs — whether we fill gaps or fully take over</li>
+    </ul>
+  </div>
+
+  <div class="cta-band">
+    <div class="cta-band-bg"></div>
+    <div class="cta-band-inner">
+      <div class="cta-title">Ready to transform your BDC?</div>
+      <div class="cta-sub">Tell us about your dealership and we'll build the right BDC solution for you.</div>
+      <div class="cta-actions">
+        <a href="mailto:Amy@modernretailservices.com" class="btn-white">Email Amy directly</a>
+        <a href="tel:9095600512" class="btn-ghost">Call 909-560-0512</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <img src="logo.png" alt="Modern Retail Services">
+  <span>© 2024 Modern Retail Services — All Rights Reserved</span>
+</footer>
+</body>
+</html>
